@@ -131,8 +131,8 @@ body,#fade{background:#23140a}:root[data-t=d] body,:root[data-t=d] #fade{backgro
 #hud.po #hold{display:none}
 .kvn{text-decoration:none;display:inline-block;width:1.18em;height:1.18em;margin:0 0 0 .22em;vertical-align:-.24em;background:url(./img/logo/kov.webp) center/contain no-repeat}
 #mo .kvn{display:none}
-.i3.kz{background:url(./img/logo/kov-sp.webp) 0 0/1600% 100% no-repeat;filter:drop-shadow(0 1px 2px #0006)!important}.kz.vr{animation:vrt .4s steps(16) infinite}@keyframes vrt{to{background-position:106.6667% 0}}@media(prefers-reduced-motion:reduce){.kz.vr{animation:none}}
-@media(max-width:480px){#top{gap:8px!important}#ra{white-space:nowrap;font-size:14.5px!important}#tl{gap:5px!important}}
+.i3.kz{background:url(./img/logo/kov-sp.webp) 0 0/1600% 100% no-repeat;filter:none!important}.kz.vr{animation:vrt .4s steps(16) infinite}@keyframes vrt{to{background-position:106.6667% 0}}@media(prefers-reduced-motion:reduce){.kz.vr{animation:none}}
+@media(max-width:480px){#top{gap:8px!important}#ra{white-space:nowrap;font-size:14.5px!important}#tl{gap:5px!important}#al:not([hidden])~#hb{display:none}#al{min-width:0!important;padding:0 7px!important}#al b{font-size:16px}}
 /* zaseben test: igra se nalozi sele po prijavi z racunom lastnika */
 #zk{position:fixed;inset:0;z-index:99;display:none;place-items:center;text-align:center;padding:24px;background:#1d130b url(./img/ui/oreh.webp) 0 0/520px;color:#fdf0d8}
 .zk #zk{display:grid}.zk body>*:not(#zk){visibility:hidden}#zk img{width:min(340px,74vw);display:block;margin:0 auto 26px}#zk p{font-size:20px;line-height:1.35;margin:0 auto 22px;max-width:22em;text-wrap:balance}
@@ -161,7 +161,7 @@ body,#fade{background:#23140a}:root[data-t=d] body,:root[data-t=d] #fade{backgro
 <script type="module">
 const FP='47279d748b0025fc3239a56af1f56b1abd0e7dff2d99ec02211901c471038127',$=i=>document.getElementById(i);let ok=false;
 const fp=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('alpinewood:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-async function vrata(m){if(ok)return;if(m&&await fp(m.toLowerCase())===FP){if(ok)return;ok=true;document.documentElement.classList.remove('zk');$('zk').remove();document.title='Alpinewood';import('./game.js?v=1.0');return}$('zkt').textContent=m?'Igra je še v izdelavi. Ta račun nima dostopa.':'Igra je še v izdelavi.';$('zkb').textContent=m?'Drug račun':'Prijava z Google';$('zkb').hidden=!window.RXCloud}
+async function vrata(m){if(ok)return;if(m&&await fp(m.toLowerCase())===FP){if(ok)return;ok=true;document.documentElement.classList.remove('zk');$('zk').remove();document.title='Alpinewood';import('./game.js?v=1.1');return}$('zkt').textContent=m?'Igra je še v izdelavi. Ta račun nima dostopa.':'Igra je še v izdelavi.';$('zkb').textContent=m?'Drug račun':'Prijava z Google';$('zkb').hidden=!window.RXCloud}
 $('zkb').onclick=()=>window.RXCloud?.signIn();
 let m='';try{m=JSON.parse(localStorage.getItem('sb-aruqrtbptaypfivhpoxe-auth-token')).user.email||''}catch{}
 vrata(m);window.RXCloud?.onChange(()=>{const u=window.RXCloud.user();if(u)vrata(u.email)});

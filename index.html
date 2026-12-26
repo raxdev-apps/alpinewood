@@ -161,7 +161,7 @@ body,#fade{background:#23140a}:root[data-t=d] body,:root[data-t=d] #fade{backgro
 <script type="module">
 const FP='47279d748b0025fc3239a56af1f56b1abd0e7dff2d99ec02211901c471038127',$=i=>document.getElementById(i);let ok=false;
 const fp=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('alpinewood:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-async function vrata(m){if(ok)return;if(m&&await fp(m.toLowerCase())===FP){if(ok)return;ok=true;document.documentElement.classList.remove('zk');$('zk').remove();document.title='Alpinewood';import('./game.js?v=1.1');return}$('zkt').textContent=m?'Igra je še v izdelavi. Ta račun nima dostopa.':'Igra je še v izdelavi.';$('zkb').textContent=m?'Drug račun':'Prijava z Google';$('zkb').hidden=!window.RXCloud}
+async function vrata(m){if(ok)return;if(m&&await fp(m.toLowerCase())===FP){if(ok)return;ok=true;document.documentElement.classList.remove('zk');$('zk').remove();document.title='Alpinewood';import('./game.js?v=1.2');return}$('zkt').textContent=m?'Igra je še v izdelavi. Ta račun nima dostopa.':'Igra je še v izdelavi.';$('zkb').textContent=m?'Drug račun':'Prijava z Google';$('zkb').hidden=!window.RXCloud}
 $('zkb').onclick=()=>window.RXCloud?.signIn();
 let m='';try{m=JSON.parse(localStorage.getItem('sb-aruqrtbptaypfivhpoxe-auth-token')).user.email||''}catch{}
 vrata(m);window.RXCloud?.onChange(()=>{const u=window.RXCloud.user();if(u)vrata(u.email)});

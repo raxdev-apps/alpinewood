@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="sl" class="zk">
+<html lang="sl">
 <head>
 <meta charset="utf-8">
-<title>RAXDEV</title>
+<title>Alpinewood</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="Igra o veliki lesni tovarni v 2.5D, v slovenščini. Po načrtu zgradiš tovarno z vejami, od hloda do oblog, nosilcev, plošč, pohištva in celih hiš. Sawmill production line factory tycoon game.">
 <link rel="icon" href="./img/logo/ikona-mala.svg" type="image/svg+xml">
@@ -133,14 +133,9 @@ body,#fade{background:#23140a}:root[data-t=d] body,:root[data-t=d] #fade{backgro
 #mo .kvn{display:none}
 .i3.kz{background:url(./img/logo/kov-sp.webp) 0 0/1600% 100% no-repeat;filter:none!important}.kz.vr{animation:vrt .4s steps(16) infinite}@keyframes vrt{to{background-position:106.6667% 0}}@media(prefers-reduced-motion:reduce){.kz.vr{animation:none}}
 @media(max-width:480px){#top{gap:8px!important}#ra{white-space:nowrap;font-size:14.5px!important}#tl{gap:5px!important}#al:not([hidden])~#hb{display:none}#al{min-width:0!important;padding:0 7px!important}#al b{font-size:16px}}
-/* zaseben test: igra se nalozi sele po prijavi z racunom lastnika */
-#zk{position:fixed;inset:0;z-index:99;display:none;place-items:center;text-align:center;padding:24px;background:#1d130b url(./img/ui/oreh.webp) 0 0/520px;color:#fdf0d8}
-.zk #zk{display:grid}.zk body>*:not(#zk){visibility:hidden}#zk img{width:min(340px,74vw);display:block;margin:0 auto 26px}#zk p{font-size:20px;line-height:1.35;margin:0 auto 22px;max-width:22em;text-wrap:balance}
-#zk button{min-height:52px;padding:0 26px;border-radius:14px;background:#fff4dc;color:#2b170a;font:800 19px "Sofia Sans Condensed",sans-serif;border:0;cursor:pointer}#zk button:focus-visible{outline:3px solid #ffd467;outline-offset:3px}
 </style>
 </head>
 <body>
-<div id="zk"><div><img src="./img/logo/logo-temno.svg" alt="Alpinewood by RAXDEV"><p id="zkt">Igra je še v izdelavi.</p><button id="zkb" hidden>Prijava z Google</button></div></div>
 <canvas id="c" aria-label="Tovarna Alpinewood"></canvas><div id="fade"></div>
 <div id="hud" class="off">
 <button id="goal"></button><div id="say"></div>
@@ -158,13 +153,6 @@ body,#fade{background:#23140a}:root[data-t=d] body,:root[data-t=d] #fade{backgro
 <script type="module">if(window.RXCloud)RXCloud.init({app:'alpinewood',compact:true,size:42,lang:'sl',slot:'[data-rx-slot]',theme:'bg',every:60,keys:['alpinewood.tovarna.1','alpinewood.tema','alpinewood.hitrost'],
  isEmpty:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);return !d.cnt&&Object.keys(d.own).length<2}catch{return true}},
  describe:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);return Object.keys(d.own).length+' postaj, '+Math.round(d.money).toLocaleString('sl-SI')+' kovancev'}catch{return ''}}})</script>
-<script type="module">
-const FP='47279d748b0025fc3239a56af1f56b1abd0e7dff2d99ec02211901c471038127',$=i=>document.getElementById(i);let ok=false;
-const fp=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('alpinewood:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-async function vrata(m){if(ok)return;if(m&&await fp(m.toLowerCase())===FP){if(ok)return;ok=true;document.documentElement.classList.remove('zk');$('zk').remove();document.title='Alpinewood';import('./game.js?v=1.2');return}$('zkt').textContent=m?'Igra je še v izdelavi. Ta račun nima dostopa.':'Igra je še v izdelavi.';$('zkb').textContent=m?'Drug račun':'Prijava z Google';$('zkb').hidden=!window.RXCloud}
-$('zkb').onclick=()=>window.RXCloud?.signIn();
-let m='';try{m=JSON.parse(localStorage.getItem('sb-aruqrtbptaypfivhpoxe-auth-token')).user.email||''}catch{}
-vrata(m);window.RXCloud?.onChange(()=>{const u=window.RXCloud.user();if(u)vrata(u.email)});
-</script>
+<script type="module" src="./game.js?v=1.2"></script>
 </body>
 </html>

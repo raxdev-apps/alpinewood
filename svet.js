@@ -1,0 +1,59 @@
+// Alpinewood: načrt celotne tovarne. Nova veja = nova vrstica v teh tabelah.
+export const FAZE=['Žaga','Sušenje in obloge','Lepljeni nosilci','Plošče','Pohištvo in hiše','Energija in peleti','Skladišče in izvoz'];
+export const FIC=['stroji','obl','tram','plosca','gra','pod','denar'];
+// proge v smeri x: od, do, z, naslednji prečni razdelilnik; w = široka proga za plošče od x naprej
+export const LANE={
+ A:{x0:-50,x1:-5,z:0,to:'x1',by:'tA',log:1},
+ B:{x0:-5,x1:24,z:-8,to:'x2',by:'x1'},C:{x0:-5,x1:24,z:8,to:'x2',by:'zc'},
+ C0:{x0:24,x1:64,z:-16,to:'x3',by:'x2'},C1:{x0:24,x1:64,z:0,to:'x3',by:'x2'},C2:{x0:24,x1:64,z:16,to:'x3',by:'x2'},
+ D0:{x0:64,x1:122,z:-32,to:'x4',by:'x3'},D1:{x0:64,x1:122,z:-16,to:'x4',by:'x3'},D2:{x0:64,x1:122,z:0,to:'x4',by:'x3',w:82},D3:{x0:64,x1:122,z:16,to:'x4',by:'x3'},
+ E0:{x0:122,x1:154,z:-32,to:'x5',by:'x4'},E1:{x0:122,x1:154,z:-16,to:'x5',by:'x4'},E2:{x0:122,x1:154,z:0,to:'x5',by:'x4',w:122},E3:{x0:122,x1:154,z:16,to:'x5',by:'x4'},
+ G:{x0:17,x1:154,z:-46,to:'x5',by:'pel'},
+ P:{x0:154,x1:180,z:26,to:null,by:'x5',w:154}};
+export const CROSS={x1:{x:-5,z0:-8,z1:8},x2:{x:24,z0:-16,z1:16},x3:{x:64,z0:-32,z1:16},x4:{x:122,z0:-32,z1:16},x5:{x:154,z0:-46,z1:26}};
+// postaje: k slika, l proga, c mesto spremembe, f izhod iz stroja, q pol dolžine levo in desno, zn območje počasnega hoda
+// t: 'p' pretočni, 'b' sestavljalni, 'x' razdelilnik, 'o' ostalo
+export const ST={
+ tA:{f_:1,n:'Trak za hlode',t:'o',x:-42,z:0,h:2.4,c$:40,ds:'Dolga proga pelje hlode z rampe v tovarno. Tu se začne glavna veja A.'},
+ kr:{f_:1,n:'Pajek',t:'o',x:-57,z:-8,h:5.6,c$:0,own:1,hire:380,wg:14,w:'žerjavista',ds:'Zgrabi hlode s tovornjaka in jih položi na rampo.'},
+ x1:{f_:1,n:'Razdelilnik 1',t:'x',x:-5,z:0,h:2.2,c$:80,r:'tA',ds:'Prečni veriznik. Glavna veja se tu razdeli na linijo B za plohe in linijo C za tramove.'},
+ za:{f_:1,n:'Linija B: žaga za plohe',k:'za',t:'p',l:'B',x:6.5,z:-8,c0:-1.8,f0:-1.03,c:3,f:3.77,q:[5,9],h:4.2,c$:150,hire:70,wg:8,w:'žagarja',r:'x1',ds:'Prvi del obdela hlod v prizmo, drugi jo razreže v plohe.'},
+ g1:{f_:1,n:'Grobi lupilnik',k:'g1',t:'p',l:'A',x:-37,z:0,c:.66,f:1.3,q:[2.6,5],h:4,c$:130,hire:110,wg:7,w:'delavca',r:'za',ds:'Posname debel korenovec in večino lubja.'},
+ g2:{f_:1,n:'Fini lupilnik',k:'g2',t:'p',l:'A',x:-28,z:0,c:0,f:.54,q:[1.6,5],h:3.6,c$:320,hire:220,wg:8,w:'delavca',r:'g1',ds:'Hlod gre skozi vrteči se obroč z noži in pride ven čist.'},
+ rob:{f_:1,n:'Robilnik',k:'rob',t:'p',l:'B',x:17,z:-8,c:.05,f:.8,q:[1,3],h:3.4,c$:700,hire:400,wg:10,w:'delavca',r:'g2',ds:'Plohom odreže lubje z robov. Nastanejo prave deske.'},
+ sk:{f_:1,n:'Skener',k:'sk',t:'p',l:'A',x:-18,z:0,c:.1,f:.1,q:[1,5],h:3.6,c$:1000,au:1,r:'g2',ds:'Laser izmeri hlod in odloči: debel gre na linijo B, tanek na linijo C.'},
+ zc:{f_:1,n:'Linija C: žaga za tramove',k:'za',t:'p',l:'C',x:6.5,z:8,c0:-1.8,f0:-1.03,c:3,f:3.77,q:[5,9],h:4.2,c$:1700,hire:600,wg:12,w:'žagarja',r:'sk',ds:'Tanki hlodi postanejo ravni tramovi.'},
+ x2:{f_:1,n:'Razdelilnik 2',t:'x',x:24,z:0,h:2.2,c$:2600,r:'zc',ds:'Drugi prečni veriznik razporedi les na tri izhode: obloge, deske in tramovi.'},
+ srt:{f_:1,n:'Sortirnica',k:'srt',t:'p',l:'C1',x:50,z:0,c:-2.1,f:-2.05,q:[3,3],h:3.6,c$:3600,hire:900,wg:14,w:'delavca',r:'x2',ds:'Kamera najde grče. Slabe deske gredo na rdeči voz, dobre naprej v plošče.'},
+ skb:{f_:1,n:'Skobelnik',k:'skb',t:'p',l:'C0',x:50,z:-16,c:.1,f:.95,q:[1.4,3],h:4,c$:5200,hire:1300,wg:16,w:'delavca',r:'x2',ds:'Pogladi vse strani. Iz desk nastanejo stenske obloge.'},
+ fj:{f_:1,n:'Zobati spoj',k:'fj',t:'p',l:'C2',x:51,z:16,c:1.9,f:4.9,q:[5,4],h:4,c$:7600,hire:1700,wg:18,w:'delavca',r:'x2',ds:'Izreže grče, naredi zobe na koncih in tramove zlepi v dolge, ravne kose.'},
+ su:{f_:2,n:'Sušilnice',k:'su',t:'p',l:'C0',ls:['C0','C1','C2'],x:36,z:0,zs:[-16,0,16],c:0,f:6.05,q:[6,8],h:7,c$:11000,hire:1500,wg:22,w:'sušilca',fast:1,r:'x2',ds:'Ves les gre skozi tople komore. Suh les se ne krivi in je vreden precej več.'},
+ x3:{f_:2,n:'Razdelilnik 3 in nova hala',t:'x',x:64,z:-8,h:2.2,c$:15000,r:'su',ds:'Linija se podaljša v novo halo. Od tu gre les na štiri veje: obloge, masivne plošče, CLT in nosilci.'},
+ prf:{f_:2,n:'Profilni rezkar',k:'prf',t:'p',l:'D0',x:78,z:-32,c:0,f:2.65,q:[3,4],h:3.4,c$:20000,hire:3000,wg:28,w:'delavca',r:'x3',ds:'V obloge izreže pero in utor. Nastanejo talne deske, ki se zložijo skupaj.'},
+ bar:{f_:2,n:'Barvna kabina',k:'bar',t:'p',l:'D0',x:93,z:-32,c:0,f:2.95,q:[3.2,4],h:3.6,c$:28000,hire:4000,wg:32,w:'delavca',r:'prf',ds:'Deske dobijo zaščitno barvo in se posušijo pod lučjo. Izdelek je fasada za hiše.'},
+ ene:{f_:6,n:'Energetika',k:'en',t:'o',x:-28,z:-40,h:9,q:[8,8],c$:24000,hire:3000,wg:30,w:'kurjača',r:'su',ds:'Kuri lubje, greje sušilnice in poganja turbino. Višek elektrike prodaš vasi.'},
+ lep:{f_:3,n:'Stiskalnica za nosilce',k:'lep',t:'b',l:'D3',x:85,z:16,inp:-8,need:{kv:3},alt:{tr:1},out:'gl',tb:12,uy:[1.35,1.62],q:[8,7],h:4,c$:38000,hire:5000,wg:38,w:'operaterja',r:'x3',ds:'Tri dolge trame zlepi v en močan nosilec za velike strehe.'},
+ mas:{f_:4,n:'Vroča stiskalnica',k:'mas',t:'b',l:'D1',x:79,z:-16,inp:-5.2,need:{dd:3},alt:{dr:1},out:'mp',tb:9,uy:[1.0,1.5],q:[4,5],h:4,c$:52000,hire:6000,wg:40,w:'operaterja',r:'x3',ds:'Letve se pod toploto zlepijo v masivne plošče za mizarje.'},
+ pol:{f_:4,n:'Polagalnik plasti',k:'pol',t:'b',l:'D2',x:77,z:0,inp:-6.4,need:{dd:4},alt:{dr:1},out:'pp',tb:18,q:[6,6],h:5.4,c$:62000,hire:7000,wg:44,w:'operaterja',r:'x3',ds:'Vakuumska traverza polaga plast na plast. Vsaka naslednja leži počez, vmes pride lepilo.'},
+ pre:{f_:4,n:'Stiskalnica CLT',k:'pre',t:'b',l:'D2',x:90,z:0,inp:-9.4,need:{pp:1},out:'ps',tb:11,uy:[.99,1.5],q:[5.5,7],h:5.6,c$:70000,hire:8000,wg:48,w:'operaterja',r:'pol',ds:'Sedem okvirjev z vso močjo stisne plasti v eno ploščo.'},
+ bru:{f_:4,n:'Brusilnik',k:'bru',t:'p',l:'D2',x:101,z:0,c:0,f:1.45,q:[1.6,4.4],h:4.2,c$:66000,hire:8000,wg:46,w:'delavca',r:'pre',ds:'Groba plošča gre skozi in pride ven ravna, gladka in natančno obrezana.'},
+ cnc:{f_:4,n:'CNC portal',k:'cnc',t:'b',l:'D2',x:112,z:0,inp:0,stay:1,need:{w0:1},out:'w1',tb:13,q:[5.4,6],h:4.2,c$:90000,hire:10000,wg:55,w:'programerja',r:'bru',ds:'Rezkar izreže okna, vrata in odprtine za stopnice.'},
+ poh:{f_:5,n:'Pohištvo',k:'poh',t:'b',l:'D1',x:99,z:-16,inp:-5.6,need:{mp:2},out:'om',tb:13,q:[5,6],h:4.6,c$:120000,hire:12000,wg:60,w:'mizarja',r:'mas',ds:'Iz dveh masivnih plošč nastanejo tri omare.'},
+ pel:{f_:6,n:'Peletarna',k:'pel',t:'o',x:10,z:-46,h:5,q:[7,7],c$:80000,hire:8000,wg:42,w:'delavca',r:'ene',ds:'Žagovina in ostružki se stisnejo v pelete. Nič lesa ne gre v smeti.'},
+ x4:{f_:5,n:'Razdelilnik 4',t:'x',x:122,z:-8,h:2.2,c$:110000,r:'cnc',ds:'Poveže vse štiri veje. Kar potrebujejo hiše, preusmeri v sestavljalnico, ostalo gre naprej.'},
+ his:{f_:5,n:'Sestavljalnica hiš',k:'his',t:'b',l:'E2',x:138,z:0,inp:-7.5,need:{w1:2,gl:1,fa:1},out:'hm',tb:26,q:[8,8.5],h:8,c$:190000,hire:20000,wg:90,w:'tesarje',r:'x4',ds:'Plošče, nosilec in fasada se združijo v hišo. Vsaka končana hiša zraste v naselju za tovarno.'},
+ x5:{f_:7,n:'Zbirna proga',t:'x',x:154,z:-10,h:2.2,c$:150000,r:'x4',ds:'Vse veje se združijo v eno progo do skladišča.'},
+ ve:{f_:7,n:'Povezovalnik',k:'ve',t:'p',l:'P',x:163,z:26,c:0,f:.9,q:[1.4,4],h:4,c$:130000,hire:9000,wg:50,w:'delavca',r:'x5',ds:'Izdelke zavije in poveže. Povezan paket je vreden več.'},
+ por:{f_:7,n:'Samodejno skladišče',k:'po',t:'o',x:176,z:20,h:8.4,q:[7,7],c$:170000,hire:14000,wg:60,w:'skladiščnika',r:'x5',ds:'Portalno dvigalo razvrsti izdelke. Ti določiš, kaj prodaš takoj in kaj čaka na boljšo ceno.'},
+ vla:{f_:7,n:'Železnica',k:'vlak',t:'o',x:176,z:48,h:5,q:[12,12],c$:420000,au:1,r:'por',ds:'Vlak odpre izvoz v tujino. Vsi izdelki so vredni več.'}};
+export const RED=Object.keys(ST);
+// izdelki: vrednost, dolžina, širina, višina hloda nad progo, ime
+export const KOS={h0:[9,4.4,.9,'hlodi'],p0:[13,4.4,.9,'pol olupljeni hlodi'],c0:[20,4.4,.9,'olupljeni hlodi'],t0:[8,4.4,.9,'tanki hlodi'],tp:[11,4.4,.9,'tanki hlodi'],tc:[17,4.4,.9,'tanki olupljeni hlodi'],k0:[21,4.4,.9,'prizme'],tk:[18,4.4,.9,'prizme'],
+ dr:[38,4.4,.95,'plohi'],dd:[56,4.4,.95,'deske'],do:[104,4.4,.95,'stenske obloge'],tr:[54,4.4,.95,'tramovi'],kv:[112,4.4,.95,'dolgi trami'],ta:[180,4.4,.95,'talne deske'],fa:[275,4.4,.95,'fasada'],
+ gl:[640,8.8,.9,'lepljeni nosilci'],mp:[380,4.4,1.3,'masivne plošče'],om:[1450,4.4,1.1,'omare'],pp:[330,8.4,2.9,'nestisnjene plošče'],ps:[560,8.4,2.9,'surove plošče CLT'],w0:[760,8.4,2.9,'plošče CLT'],w1:[1150,8.4,2.9,'stene CLT'],hm:[8600,8.2,3.7,'hiše'],pe:[160,4.4,1.1,'peleti']};
+export const PROD=['dr','dd','do','tr','kv','ta','fa','gl','mp','om','w0','w1','hm','pe'];
+export const KIK={dr:'deske',dd:'deske',do:'obl',tr:'tram',kv:'tram',ta:'obl',fa:'obl',gl:'tram',mp:'plosca',om:'nar',w0:'plosca',w1:'plosca',hm:'gra',pe:'pod',c0:'hlodi',h0:'hlodi'};
+export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob:{dr:'dd'},skb:{dr:'do',dd:'do'},fj:{tr:'kv'},prf:{do:'ta'},bar:{do:'fa',ta:'fa'},bru:{pp:'w0',ps:'w0'}};
+// ladje hal: x začetek, vrste z, postaja, ki halo odpre, faza
+export const HALE=[...[-43,-31,-19,-7,5,17].map((x,i)=>({x,z:[-16,0,16],by:['g1','g1','g2','x1','za','x2'][i],s:0})),...[43,55].map(x=>({x,z:[-16,0,16],by:'srt',s:1})),...[67,79,91,103,115].map(x=>({x,z:[-32,-16,0,16],by:'x3',s:2})),...[127,139].map(x=>({x,z:[-32,-16,0,16],by:'x4',s:3}))];
+export const PO=[[8,'Večja energetika','druga turbina, elektrika za celo dolino'],[9,'Druga žaga','še ena glavna veja A ob prvi'],[10,'Stiskane palete','iz odrezkov nastanejo palete'],[11,'Lasten gozd','drevesnica in sekači, hlodi brez nakupa'],[12,'Tovarna v novi dolini','vse znova, v večjem merilu']];

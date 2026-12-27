@@ -74,9 +74,9 @@ export const PROJ=[
  {id:'most',n:'Pokriti most',kdo:'Občina',x:106,z:43,t:13,fz:15,w:4,r:'x4',s:13,ds:'Lesen most z loki popelje pohodnike varno čez cesto in progo.',
   f:[['Lesena loka',{nosilci:40}],['Prečniki in pohodna pot',{trami:120,deske:80}],['Stopnice in ograja',{trami:110}],['Streha iz skodel',{deske:120,trami:60}],['Luči in rože',{obloge:80}]]},
  {id:'vas',n:'Alpska vasica',kdo:'Turistično društvo',x:146,z:78,t:14,fz:15.4,w:26,r:'poh',s:22,ds:'Osem lesenih hiš z apartmaji okoli trga z vodnjakom.',
-  f:[['Prvi hiši',{plosce:70,obloge:60}],['Tretja in četrta hiša',{plosce:80,obloge:80}],['Peta in šesta hiša',{plosce:90,deske:120}],['Zadnji hiši',{plosce:100,obloge:120}],['Trg, vodnjak in vrtovi',{oprema:20,obloge:80}]]},
+  f:[['Prvi hiši',{plosce:36,obloge:50}],['Tretja in četrta hiša',{plosce:40,obloge:60}],['Peta in šesta hiša',{plosce:44,deske:100}],['Zadnji hiši',{plosce:48,obloge:80}],['Trg, vodnjak in vrtovi',{oprema:12,obloge:70}]]},
  {id:'hotel',n:'Lesni resort',kdo:'Hotelska družba',x:36,z:116,t:30,fz:21,w:34,r:'his',s:34,ds:'Ogromen hotel iz lesa z bazenom, savno in dvorano s steklenim čelom.',
-  f:[['Spodnji nadstropji',{nosilci:70,plosce:110}],['Zgornja nadstropja',{nosilci:90,plosce:150}],['Ostrešje',{nosilci:110,trami:160}],['Strehe in balkoni',{deske:260,obloge:220}],['Dvorana, bazen in park',{oprema:70,obloge:140}]]},
+  f:[['Spodnji nadstropji',{nosilci:60,plosce:90}],['Zgornja nadstropja',{nosilci:80,plosce:110}],['Ostrešje',{nosilci:80,trami:120}],['Strehe in balkoni',{deske:180,obloge:160}],['Dvorana, bazen in park',{oprema:50,obloge:100}]]},
  {id:'velikan',n:'Lesni velikan',kdo:'Alpinewood',x:-19,z:114,t:70,fz:12.8,w:12,r:'ve',s:32,ds:'Najvišja lesena stavba v Alpah. Ko stoji, je dolina dokončana.',
   f:[['Pritličje in jedro',{nosilci:120,plosce:120}],['Do osmega nadstropja',{moduli:14,nosilci:110}],['Do štirinajstega nadstropja',{moduli:20,nosilci:130}],['Do vrha',{moduli:26,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80}]]}];
 export const DOL=['Smrekova dolina','Macesnova dolina','Snežna dolina'];

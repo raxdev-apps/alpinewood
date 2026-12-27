@@ -147,6 +147,10 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
 .hero.zmg{height:300px}.hero.zmg img{height:286px;object-fit:contain}
 @media(prefers-reduced-motion:reduce){#kaz{animation:none}}
 :root:lang(en){--nato:"then "}:root:lang(de){--nato:"dann "}
+#kaz{pointer-events:auto;cursor:pointer;max-width:min(400px,calc(100vw - 16px));display:grid;grid-template-columns:62px 1fr;gap:11px;align-items:center;text-align:left;padding:8px 16px 21px 10px;font-size:19.5px;line-height:1.14}#kaz[hidden]{display:none}#kaz img{width:62px;height:62px;display:block}#kaz p{margin:0;font-size:inherit;color:inherit}#kaz p b{display:block;font-size:14.5px;font-weight:650;opacity:.78;margin-bottom:1px}#kaz.gov{animation:mjp .26s ease-out}#kaz.gov::after{display:none}#kaz.zg::after{bottom:auto;top:-9px;clip-path:polygon(50% 0,100% 100%,0 100%)}@keyframes mjp{from{transform:translateY(12px);opacity:0}}
+#cilj{position:absolute;left:max(8px,env(safe-area-inset-left));top:calc(74px + var(--st));width:min(292px,calc(100vw - 92px));display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 13px 15px 14px;border:1px solid #0000;border-image:var(--Gs) 32 36 58 fill/14px 16px 25px/2px 3px 4px;text-align:left;color:var(--ink);line-height:1.1;text-shadow:var(--vz);transition:opacity .18s,transform .07s}#cilj:active{transform:translateY(2px)}#cilj b{font-size:18.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cilj strong{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}#cilj small{grid-column:1/3;font-size:15px;font-weight:600;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cilj>i{grid-column:1/3;height:6px;border-radius:3px;background:#2b150345;margin-top:5px;overflow:hidden}#cilj>i u{display:block;height:100%;border-radius:3px;background:linear-gradient(#5fbf5c,#2f8a3e)}#cilj.nov{animation:utr 1.1s ease-in-out infinite}#hud.vl #cilj{opacity:.22}
+@media(max-width:899px){#hud.po #cilj{visibility:hidden}}#say{top:calc(152px + var(--st))}
+.pips:has(.zv){grid-template-columns:repeat(3,1fr)}.pips .zv.on{background:linear-gradient(#ffe08a,#c98a14)}.lad .zl.ok i{background:linear-gradient(#ffd971,#b97a10);color:#2b1503}.mjs{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin:6px 0 12px}.mjs img{width:84px;height:84px}.mjs b{display:block;font-size:23px}.mjs span{color:var(--mu)}#pb .mjr{margin:0;padding:11px 4px;font-size:19.5px;line-height:1.2;color:var(--ink);border-bottom:1px solid var(--ln)}#cilj{transform-origin:0 50%}#next small{white-space:nowrap}.it>div>b{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}:lang(de) .it>div>b{font-size:17px}@media(max-width:480px){:lang(de) #next{font-size:17.5px;gap:7px}:lang(de) #next>b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -154,11 +158,12 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
 <div id="hud" class="off">
 <div id="say"></div>
 <button id="mny" aria-label="Denar: prihodki in stroški"><b id="mo">0</b><span id="ra"></span></button>
-<div id="tr"><button id="al" class="okr" aria-label="Opozorila" hidden></button><button id="dan" class="okr nov" aria-label="Dnevna nagrada" hidden></button><button id="goal" class="okr" aria-label="Naročilo"></button></div>
+<div id="tr"><button id="al" class="okr" aria-label="Opozorila" hidden></button><button id="dan" class="okr nov" aria-label="Dnevna nagrada" hidden></button></div>
+<button id="cilj"></button>
 <div id="bot"><button id="nalo" hidden>Naloži hlode<small>pajek jih da na rampo</small></button><button id="hold" hidden>Poženi stroje<small>drži, da delajo</small></button></div>
 <button id="mb" class="okr" aria-label="Meni"></button><button id="next"></button>
 <section id="pan" hidden><header><button class="ib" id="pbk" aria-label="Nazaj" hidden></button><i id="pi"></i><h2 id="pt"></h2><button class="ib" id="px" aria-label="Zapri"></button></header><div id="pb"></div></section>
-<div id="kaz" role="status" hidden><span></span></div>
+<div id="kaz" role="status" hidden><img src="./img/ui/mojster.webp" alt=""><p><b>Mojster Blaž</b><span></span></p></div>
 <div id="pop" role="status" hidden></div>
 </div>
 <div id="in"><picture><source media="(max-aspect-ratio:1/1)" srcset="./img/ui/dolina-m.webp"><img src="./img/ui/dolina.webp" alt="Alpska dolina z veliko lesno tovarno in vasjo"></picture><div><h1 class="lg"><img src="./img/logo/logo-temno.svg" alt="Alpinewood by RAXDEV"></h1><p>Iz prvega hloda zgradi lesno tovarno, veliko kot pol doline.</p><button id="go" disabled>Nalagam</button><button id="nw" hidden>Začni znova</button></div></div>
@@ -167,6 +172,6 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
 <script type="module">if(window.RXCloud)RXCloud.init({app:'alpinewood',compact:true,size:42,lang:(()=>{try{const j=JSON.parse(localStorage.getItem('alpinewood.jezik'));if(j)return j==='sl'?'sl':'en'}catch{}return(navigator.language||'sl').startsWith('sl')?'sl':'en'})(),theme:'bg',every:60,keys:['alpinewood.tovarna.1','alpinewood.tema','alpinewood.hitrost','alpinewood.jezik'],
  isEmpty:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);return !d.cnt&&!d.dol&&Object.keys(d.own).length<2}catch{return true}},
  describe:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);const sl=document.documentElement.lang==='sl';return (d.dol?(sl?'dolina ':'valley ')+(d.dol+1)+', ':'')+Object.keys(d.own).length+(sl?' postaj, ':' stations, ')+Math.round(d.money).toLocaleString(sl?'sl-SI':'en-GB')+(sl?' kovancev':' coins')}catch{return ''}}})</script>
-<script type="module" src="./game.js?v=1.9"></script>
+<script type="module" src="./game.js?v=2.0"></script>
 </body>
 </html>

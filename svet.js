@@ -63,11 +63,20 @@ export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob
 export const HALE=[...[-43,-31,-19,-7,5,17].map((x,i)=>({x,z:[-16,0,16],by:['g1','g1','g2','x1','za','x2'][i],s:0})),...[43,55].map(x=>({x,z:[-16,0,16],by:'srt',s:1})),...[67,79,91,103,115].map(x=>({x,z:[-32,-16,0,16],by:'x3',s:2})),...[127,139].map(x=>({x,z:[-32,-16,0,16],by:'x4',s:3}))];
 export const PO=[[9,'Večja energetika','druga turbina, elektrika za celo dolino'],[10,'Stiskane palete','iz odrezkov nastanejo palete'],[11,'Lasten gozd','drevesnica in sekači, hlodi brez nakupa'],[12,'Tovarna v novi dolini','vse znova, v večjem merilu']];
 // velika naročila: stavbe, ki rastejo po fazah. Skupina pove, kateri izdelki štejejo in koliko.
-export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420]};
+export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420],oprema:['Oprema','nar',{om:1},1450],moduli:['Hišni moduli','gra',{hm:1},8600]};
 export const PROJ=[
- {id:'koca',n:'Planinska koča',kdo:'Planinsko društvo',x:2,z:64,r:'x2',s:15,ds:'Koča iz brun s streho iz skodel in teraso za pohodnike.',
+ {id:'koca',n:'Planinska koča',kdo:'Planinsko društvo',x:2,z:64,t:13,fz:9.4,w:14,r:'x2',s:15,ds:'Koča iz brun s streho iz skodel in teraso za pohodnike.',
   f:[['Tla in terasa',{trami:24}],['Stene iz brun',{trami:32}],['Ostrešje',{trami:20,deske:16}],['Streha iz skodel',{deske:40}],['Okna, balkon in ograja',{deske:24,obloge:8}]]},
- {id:'stolp',n:'Razgledni stolp',kdo:'Turistično društvo',x:35,z:64,r:'fj',s:12,ds:'Lesen stolp z razgledom na celo dolino.',
+ {id:'stolp',n:'Razgledni stolp',kdo:'Turistično društvo',x:35,z:64,t:27,fz:6.2,w:9,r:'fj',s:12,ds:'Lesen stolp z razgledom na celo dolino.',
   f:[['Prvo nadstropje',{trami:70}],['Drugo nadstropje',{trami:80}],['Tretje nadstropje',{trami:90}],['Razgledna ploščad',{trami:60,deske:60}],['Ograja in streha',{deske:70,obloge:40}]]},
- {id:'sola',n:'Vaška šola',kdo:'Občina',x:74,z:66,r:'cnc',s:19,ds:'Dvonadstropna šola iz lepljenih nosilcev in lesenih plošč.',
-  f:[['Ogrodje pritličja',{nosilci:18}],['Stene pritličja',{plosce:36}],['Nadstropje',{nosilci:16,plosce:40}],['Ostrešje',{nosilci:20,plosce:24}],['Fasada, okna in streha',{obloge:120}]]}];
+ {id:'sola',n:'Vaška šola',kdo:'Občina',x:74,z:66,t:12,fz:9.4,w:18,r:'cnc',s:19,ds:'Dvonadstropna šola iz lepljenih nosilcev in lesenih plošč.',
+  f:[['Ogrodje pritličja',{nosilci:18}],['Stene pritličja',{plosce:36}],['Nadstropje',{nosilci:16,plosce:40}],['Ostrešje',{nosilci:20,plosce:24}],['Fasada, okna in streha',{obloge:120}]]},
+ {id:'most',n:'Pokriti most',kdo:'Občina',x:106,z:43,t:13,fz:15,w:4,r:'x4',s:13,ds:'Lesen most z loki popelje pohodnike varno čez cesto in progo.',
+  f:[['Lesena loka',{nosilci:40}],['Prečniki in pohodna pot',{trami:120,deske:80}],['Stopnice in ograja',{trami:110}],['Streha iz skodel',{deske:120,trami:60}],['Luči in rože',{obloge:80}]]},
+ {id:'vas',n:'Alpska vasica',kdo:'Turistično društvo',x:146,z:78,t:14,fz:15.4,w:26,r:'poh',s:22,ds:'Osem lesenih hiš z apartmaji okoli trga z vodnjakom.',
+  f:[['Prvi hiši',{plosce:70,obloge:60}],['Tretja in četrta hiša',{plosce:80,obloge:80}],['Peta in šesta hiša',{plosce:90,deske:120}],['Zadnji hiši',{plosce:100,obloge:120}],['Trg, vodnjak in vrtovi',{oprema:20,obloge:80}]]},
+ {id:'hotel',n:'Lesni resort',kdo:'Hotelska družba',x:36,z:116,t:30,fz:21,w:34,r:'his',s:34,ds:'Ogromen hotel iz lesa z bazenom, savno in dvorano s steklenim čelom.',
+  f:[['Spodnji nadstropji',{nosilci:70,plosce:110}],['Zgornja nadstropja',{nosilci:90,plosce:150}],['Ostrešje',{nosilci:110,trami:160}],['Strehe in balkoni',{deske:260,obloge:220}],['Dvorana, bazen in park',{oprema:70,obloge:140}]]},
+ {id:'velikan',n:'Lesni velikan',kdo:'Alpinewood',x:-19,z:114,t:70,fz:12.8,w:12,r:'ve',s:32,ds:'Najvišja lesena stavba v Alpah. Ko stoji, je dolina dokončana.',
+  f:[['Pritličje in jedro',{nosilci:120,plosce:120}],['Do osmega nadstropja',{moduli:14,nosilci:110}],['Do štirinajstega nadstropja',{moduli:20,nosilci:130}],['Do vrha',{moduli:26,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80}]]}];
+export const DOL=['Smrekova dolina','Macesnova dolina','Snežna dolina'];

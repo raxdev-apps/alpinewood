@@ -35,6 +35,7 @@ return{
  clack(v=1){wood(420,.4*v);wood(610,.25*v,.05)},clank(v=1){metal(540,.3*v);wood(210,.35*v)},
  beep(t){modes([[t?1175:988,.09,.4]],.1);modes([[t?1568:1319,.14,.4]],.1,fx,.1)},
  tap(){wood(880,.1)},tick(){wood(1200,.06)},no(){glide(196,147,.16,.12,'triangle')},
+ lep(n){pluckFx([69,71,74,76,78,81,83,86][(n-1)%8],.17)},
  coin(){pluckFx(81,.12);pluckFx(86,.12,.07)},buy(){[62,69,74,78].forEach((n,i)=>pluckFx(n,.16,i*.07));metal(300,.1,.05)},
  done(){[69,74,78,81,86].forEach((n,i)=>pluckFx(n,.17,i*.085));pluckFx(74,.12,.5);pluckFx(81,.12,.5)},
  air(){grain(3200,.6,.45,.10);grain(1500,.7,.25,.08,fx,.05)},horn(){for(const f of[233,294])glide(f,f*.995,.45,.05,'sawtooth',fx,0,900)},

@@ -76,7 +76,7 @@ export const KIK={dr:'deske',dd:'deske',do:'obl',tr:'tram',kv:'tram',ta:'obl',fa
 export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob:{dr:'dd'},l2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},r2:{dr:'dd'},skb:{dr:'do',dd:'do'},fj:{tr:'kv'},prf:{do:'ta'},bar:{do:'fa',ta:'fa'},bru:{pp:'w0',ps:'w0'},lak:{ow:'ok'},scn:{sb:'ss'},sls:{ss:'so'},opr:{mp:'or'},opz:{or:'op'},zeb:{od:'pl'},zlg:{pl:'pg'},prs:{vl:'vp'},ssk:{vp:'iz'}};
 // ladje hal: x začetek, vrste z, postaja, ki halo odpre, faza
 export const HALE=[...[-43,-31,-19,-7,5,17].map((x,i)=>({x,z:[-16,0,16],by:['g1','g1','g2','x1','za','x2'][i],s:0})),...[43,55].map(x=>({x,z:[-16,0,16],by:'srt',s:1})),...[67,79,91,103,115].map(x=>({x,z:[-32,-16,0,16],by:'x3',s:2})),...[127,139].map(x=>({x,z:[-32,-16,0,16],by:'x4',s:3}))];
-export const PO=[[13,'Vas z ljudmi','ljudje se vselijo, delajo in naročajo'],[14,'Kamnolom','leseni žerjavi, temelji in tlakovane ulice'],[15,'Steklarna','stekla za naša okna'],[16,'Izvir','voda, polnilnica in toplice']];
+export const PO=[[13,'Kamnolom','leseni žerjavi, temelji in tlakovane ulice'],[14,'Steklarna','stekla za naša okna'],[15,'Izvir','voda, polnilnica in toplice']];
 // velika naročila: stavbe, ki rastejo po fazah. Skupina pove, kateri izdelki štejejo in koliko.
 export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420],oprema:['Oprema','nar',{om:1},1450],stopnice:['Stopnice','gra',{so:1},2300],opazi:['Opaži','plosca',{op:1},980],izolacija:['Izolacija','obl',{iz:1},1150],okna:['Okna in vrata','nar',{ok:1},1250],moduli:['Hišni moduli','gra',{hm:1},8600]};
 export const PROJ=[
@@ -91,7 +91,17 @@ export const PROJ=[
  {id:'vas',n:'Alpska vasica',kdo:'Turistično društvo',x:146,z:78,t:14,fz:15.4,w:26,r:'poh',s:22,ds:'Osem lesenih hiš z apartmaji okoli trga z vodnjakom.',
   f:[['Prvi hiši',{plosce:36,obloge:50}],['Tretja in četrta hiša',{plosce:40,obloge:60}],['Peta in šesta hiša',{plosce:44,deske:100}],['Zadnji hiši',{plosce:48,obloge:80}],['Trg, vodnjak in vrtovi',{oprema:12,obloge:70}]]},
  {id:'hotel',n:'Lesni resort',kdo:'Hotelska družba',x:36,z:116,t:30,fz:21,w:34,r:'his',s:34,ds:'Ogromen hotel iz lesa z bazenom, savno in dvorano s steklenim čelom.',
-  f:[['Spodnji nadstropji',{nosilci:46,plosce:66}],['Zgornja nadstropja',{nosilci:60,plosce:78}],['Ostrešje',{nosilci:80,trami:120}],['Strehe in balkoni',{deske:180,obloge:160}],['Dvorana, bazen in park',{oprema:40,obloge:80,okna:10,stopnice:5}]]},
- {id:'velikan',n:'Lesni velikan',kdo:'Alpinewood',x:-19,z:114,t:70,fz:12.8,w:12,r:'ve',s:32,ds:'Najvišja lesena stavba v Alpah. Ko stoji, je dolina dokončana.',
-  f:[['Pritličje in jedro',{nosilci:110,plosce:100,opazi:12}],['Do osmega nadstropja',{moduli:14,nosilci:90,izolacija:14}],['Do štirinajstega nadstropja',{moduli:17,nosilci:130}],['Do vrha',{moduli:22,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80,okna:24}]]}];
+  f:[['Spodnji nadstropji',{nosilci:46,plosce:66}],['Zgornja nadstropja',{nosilci:60,plosce:78}],['Ostrešje',{nosilci:80,trami:120}],['Strehe in balkoni',{deske:180,obloge:160}],['Dvorana, bazen in park',{oprema:26,obloge:80,okna:10,stopnice:5}]]},
+ {id:'velikan',n:'Lesni velikan',kdo:'Alpinewood',x:-19,z:114,t:70,fz:12.8,w:12,r:'ve',s:32,ds:'Najvišja lesena stavba v Alpah. Ko stoji, začne rasti prava vas.',
+  f:[['Pritličje in jedro',{nosilci:110,plosce:100,opazi:12}],['Do osmega nadstropja',{moduli:14,nosilci:90,izolacija:14}],['Do štirinajstega nadstropja',{moduli:17,nosilci:130}],['Do vrha',{moduli:22,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80,okna:24}]]},
+ {id:'pekarna',n:'Pekarna',kdo:'Pekarica Mojca',x:86,z:111,t:13,fz:9,w:9,r:'ve',s:20,ds:'Topla pekarna z rdečo streho in krušno pečjo. Vsak dan te čaka sveže presenečenje.',
+  f:[['Ogrodje iz tramov',{trami:60,opazi:3}],['Bele stene in okna',{izolacija:8,okna:6}],['Nadstropje',{deske:90,plosce:24}],['Rdeča streha',{deske:110,trami:40}],['Balkon, tende in presta',{obloge:70,oprema:2}]]},
+ {id:'gostilna',n:'Gostilna Pri mojstru',kdo:'Gostilničar Tone',x:112,z:112,t:16,fz:11,w:12.5,r:'ve',s:22,ds:'Prava tirolska gostilna z balkoni in vrtom. Tu mojster Blaž pripoveduje zgodbe in daje izzive.',
+  f:[['Ogrodje pritličja',{trami:90,opazi:3}],['Poslikano pročelje',{okna:10,izolacija:12}],['Nadstropji iz brun',{trami:140,plosce:30}],['Streha z zvončnikom',{deske:140,nosilci:20}],['Balkoni, vrt in senčniki',{obloge:110,oprema:4,stopnice:4}]]},
+ {id:'mizarska',n:'Mizarska šola',kdo:'Učitelj Matej',x:141,z:112,t:12,fz:11,w:13.5,r:'ve',s:22,ds:'Šola s stekleno delavnico. Izučeni mojstri pocenijo nadgradnje in plače.',
+  f:[['Lepljeni okvirji',{nosilci:50}],['Delavnica in učilnice',{plosce:30,oprema:3}],['Ostrešje',{nosilci:40,deske:60}],['Streha s strešnimi okni',{deske:130,okna:6}],['Steklena stena in dvorišče',{okna:7,obloge:70,oprema:2}]]},
+ {id:'trznica',n:'Tržnica',kdo:'Branjevka Rezka',x:141,z:143,t:14,fz:10.5,w:13,r:'ve',s:22,ds:'Odprta lesena hala s stojnicami. Mala naročila so bolje plačana.',
+  f:[['Stebri na kamnu',{trami:60,opazi:4}],['Vezi in opore',{trami:120}],['Ostrešje',{nosilci:50}],['Streha in stolpič',{deske:150}],['Stojnice in ura',{obloge:80,oprema:4}]]},
+ {id:'cerkev',n:'Vaški trg s cerkvico',kdo:'Župnik Jernej',x:107,z:143,t:27,fz:13,w:14,r:'ve',s:28,ds:'Cerkvica z lesenim zvonikom, vodnjak in mlaj. Ko zazvoni, je vas dokončana.',
+  f:[['Temelj in ogrodje',{trami:80,opazi:5}],['Stolp in stene',{plosce:50,izolacija:12}],['Ostrešje in zvonik',{nosilci:60}],['Strehe iz skodel',{deske:190}],['Trg, vodnjak in mlaj',{oprema:4,okna:8,obloge:80}]]}];
 export const DOL=['Smrekova dolina','Macesnova dolina','Snežna dolina'];

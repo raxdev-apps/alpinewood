@@ -168,10 +168,12 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
 </div>
 <div id="in"><picture><source media="(max-aspect-ratio:1/1)" srcset="./img/ui/dolina-m.webp"><img src="./img/ui/dolina.webp" alt="Alpska dolina z veliko lesno tovarno in vasjo"></picture><div><h1 class="lg"><img src="./img/logo/logo-temno.svg" alt="Alpinewood by RAXDEV"></h1><p>Iz prvega hloda zgradi lesno tovarno, veliko kot pol doline.</p><button id="go" disabled>Nalagam</button><button id="nw" hidden>Začni znova</button></div></div>
 <!-- RAXDEV Cloud: ena Google prijava in shranjevanje v oblak za vse igre. Zagnati se mora pred igro. -->
+<style>:root[data-o]{--L:url(./img/les/letev-o.webp);--U:url(./img/les/utor-o.webp);--F:url(./img/les/okvir-o.webp);--D:url(./img/les/deske-o.webp);--Gs:url(./img/les/gumb-o.webp);--card:#ffffff12;--ca2:#5d3018;--cl:#a8743c;--p2:#5a3019;--btb:#5a3019;--ink:#fff1d8;--mu:#ecc99a;--o:#ffc46a}.kn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.kn .btn{justify-content:center}#mny em{font-style:normal;margin-left:7px;color:var(--o)}</style>
 <script defer src="/assets/rx-cloud/rx-cloud.js"></script>
 <script defer src="/assets/rx-cloud/rx-shop.js"></script>
-<script type="module">if(window.RXCloud)RXCloud.init({app:'alpinewood',compact:true,size:42,lang:(()=>{try{const j=JSON.parse(localStorage.getItem('alpinewood.jezik'));if(j)return j==='sl'?'sl':'en'}catch{}return(navigator.language||'sl').startsWith('sl')?'sl':'en'})(),theme:'bg',every:60,keys:['alpinewood.tovarna.1','alpinewood.tema','alpinewood.hitrost','alpinewood.jezik'],
- isEmpty:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);return !d.cnt&&!d.dol&&Object.keys(d.own).length<2}catch{return true}},
+<script type="module">if(window.RXCloud)RXCloud.init({app:'alpinewood',compact:true,size:42,lang:(()=>{try{const j=JSON.parse(localStorage.getItem('alpinewood.jezik'));if(j)return j==='sl'?'sl':'en'}catch{}return(navigator.language||'sl').startsWith('sl')?'sl':'en'})(),theme:'bg',every:60,keys:['alpinewood.tovarna.1','alpinewood.tema','alpinewood.hitrost','alpinewood.jezik','alpinewood_rx1'],
+ unpack:(c,l)=>window.RXShop?RXShop.cloudJoin('alpinewood_rx1',c,l):c,
+ isEmpty:s=>{window.RXShop?.cloudSeen('alpinewood_rx1',s);try{const d=JSON.parse(s['alpinewood.tovarna.1']);return !d.cnt&&!d.dol&&Object.keys(d.own).length<2}catch{return true}},
  describe:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);const sl=document.documentElement.lang==='sl';return (d.dol?(sl?'dolina ':'valley ')+(d.dol+1)+', ':'')+Object.keys(d.own).length+(sl?' postaj, ':' stations, ')+Math.round(d.money).toLocaleString(sl?'sl-SI':'en-GB')+(sl?' kovancev':' coins')}catch{return ''}}})</script>
 <script type="module" src="./game.js?v=2.3"></script>
 </body>

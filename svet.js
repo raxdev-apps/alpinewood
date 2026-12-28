@@ -1,6 +1,6 @@
 // Alpinewood: načrt celotne tovarne. Nova veja = nova vrstica v teh tabelah.
-export const FAZE=['Žaga','Sušenje in obloge','Lepljeni nosilci','Plošče','Pohištvo in hiše','Energija in peleti','Skladišče in izvoz','Druga žaga'];
-export const FIC=['stroji','obl','tram','plosca','gra','pod','denar','hlodi'];
+export const FAZE=['Žaga','Sušenje in obloge','Lepljeni nosilci','Plošče','Pohištvo in hiše','Energija in peleti','Skladišče in izvoz','Druga žaga','Okna in vrata'];
+export const FIC=['stroji','obl','tram','plosca','gra','pod','denar','hlodi','nar'];
 // proge v smeri x: od, do, z, naslednji prečni razdelilnik; w = široka proga za plošče od x naprej
 export const LANE={
  A:{x0:-50,x1:-5,z:0,to:'x1',by:'tA',log:1},
@@ -47,6 +47,9 @@ export const ST={
  pel:{f_:6,n:'Peletarna',k:'pel',t:'o',x:10,z:-46,h:5,q:[7,7],c$:80000,hire:8000,wg:42,w:'delavca',r:'ene',ds:'Žagovina in ostružki se stisnejo v pelete. Nič lesa ne gre v smeti.'},
  x4:{f_:5,n:'Razdelilnik 4',t:'x',x:122,z:-8,h:2.2,c$:110000,r:'cnc',ds:'Poveže vse štiri veje. Kar potrebujejo hiše, preusmeri v sestavljalnico, ostalo gre naprej.'},
  his:{f_:5,n:'Sestavljalnica hiš',k:'his',t:'b',l:'E2',x:138,z:0,inp:-7.5,need:{w1:2,gl:1,fa:1},out:'hm',tb:26,q:[8,8.5],h:8,c$:190000,hire:20000,wg:90,w:'tesarje',r:'x4',ds:'Plošče, nosilec in fasada se združijo v hišo. Vsaka končana hiša zraste v naselju za tovarno.'},
+ okr:{f_:9,n:'Rezkar okvirjev',k:'okr',t:'b',sk:1,l:'E0',x:129,z:-32,inp:-3.6,need:{dd:3},out:'ol',tb:9,q:[4,4.4],h:3.6,mn:3,c$:150000,hire:15000,wg:62,w:'mizarja',r:'his',ds:'Suhim deskam izreže utore in profile. Nastanejo letve za okna in vrata.'},
+ oks:{f_:9,n:'Sestava oken',k:'oks',t:'b',l:'E0',x:138,z:-32,inp:-4.2,need:{ol:1},out:'ow',tb:11,q:[4.6,4.4],h:4.2,mn:2,c$:170000,hire:17000,wg:66,w:'mizarja',r:'okr',ds:'Letve se pod stiskalnico zlepijo v okvirje. Na voz gredo okna in vrata.'},
+ lak:{f_:9,n:'Lakirnica oken',k:'lak',t:'p',l:'E0',x:147.2,z:-32,c:0,f:2.72,q:[3.2,4],h:4.4,mn:2,c$:190000,hire:18000,wg:70,w:'lakirnika',r:'oks',ds:'Okna in vrata dobijo zaščitno barvo. Hiše z našimi okni so vredne 15 % več.'},
  x5:{f_:7,n:'Zbirna proga',t:'x',x:154,z:-10,h:2.2,c$:150000,r:'x4',ds:'Vse veje se združijo v eno progo do skladišča.'},
  ve:{f_:7,n:'Povezovalnik',k:'ve',t:'p',l:'P',x:163,z:26,c:0,f:.9,q:[1.4,4],h:4,c$:130000,hire:9000,wg:50,w:'delavca',r:'x5',ds:'Izdelke zavije in poveže. Povezan paket je vreden več.'},
  por:{f_:7,n:'Samodejno skladišče',k:'po',t:'o',x:176,z:20,h:8.4,q:[7,7],c$:170000,hire:14000,wg:60,w:'skladiščnika',r:'x5',ds:'Portalno dvigalo razvrsti izdelke. Ti določiš, kaj prodaš takoj in kaj čaka na boljšo ceno.'},
@@ -55,15 +58,15 @@ export const RED=Object.keys(ST);
 // izdelki: vrednost, dolžina, širina, višina hloda nad progo, ime
 export const KOS={h0:[9,4.4,.9,'hlodi'],p0:[13,4.4,.9,'pol olupljeni hlodi'],c0:[20,4.4,.9,'olupljeni hlodi'],t0:[8,4.4,.9,'tanki hlodi'],tp:[11,4.4,.9,'tanki hlodi'],tc:[17,4.4,.9,'tanki olupljeni hlodi'],k0:[21,4.4,.9,'prizme'],tk:[18,4.4,.9,'prizme'],
  dr:[38,4.4,.95,'plohi'],dd:[56,4.4,.95,'deske'],do:[104,4.4,.95,'stenske obloge'],tr:[54,4.4,.95,'tramovi'],kv:[112,4.4,.95,'dolgi trami'],ta:[180,4.4,.95,'talne deske'],fa:[275,4.4,.95,'fasada'],
- gl:[640,8.8,.9,'lepljeni nosilci'],mp:[380,4.4,1.3,'masivne plošče'],om:[1450,4.4,1.1,'omare'],pp:[330,8.4,2.9,'nestisnjene plošče'],ps:[560,8.4,2.9,'surove plošče CLT'],w0:[760,8.4,2.9,'plošče CLT'],w1:[1150,8.4,2.9,'stene CLT'],hm:[8600,8.2,3.7,'hiše'],pe:[160,4.4,1.1,'peleti']};
-export const PROD=['dr','dd','do','tr','kv','ta','fa','gl','mp','om','w0','w1','hm','pe'];
-export const KIK={dr:'deske',dd:'deske',do:'obl',tr:'tram',kv:'tram',ta:'obl',fa:'obl',gl:'tram',mp:'plosca',om:'nar',w0:'plosca',w1:'plosca',hm:'gra',pe:'pod',c0:'hlodi',h0:'hlodi'};
-export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob:{dr:'dd'},l2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},r2:{dr:'dd'},skb:{dr:'do',dd:'do'},fj:{tr:'kv'},prf:{do:'ta'},bar:{do:'fa',ta:'fa'},bru:{pp:'w0',ps:'w0'}};
+ gl:[640,8.8,.9,'lepljeni nosilci'],mp:[380,4.4,1.3,'masivne plošče'],om:[1450,4.4,1.1,'omare'],pp:[330,8.4,2.9,'nestisnjene plošče'],ps:[560,8.4,2.9,'surove plošče CLT'],w0:[760,8.4,2.9,'plošče CLT'],w1:[1150,8.4,2.9,'stene CLT'],hm:[8600,8.2,3.7,'hiše'],pe:[160,4.4,1.1,'peleti'],ol:[230,4.3,1.1,'letve za okna'],ow:[820,4.3,1.3,'surova okna in vrata'],ok:[1250,4.3,1.3,'okna in vrata']};
+export const PROD=['dr','dd','do','tr','kv','ta','fa','gl','mp','om','w0','w1','hm','pe','ol','ow','ok'];
+export const KIK={dr:'deske',dd:'deske',do:'obl',tr:'tram',kv:'tram',ta:'obl',fa:'obl',gl:'tram',mp:'plosca',om:'nar',w0:'plosca',w1:'plosca',hm:'gra',pe:'pod',ol:'deske',ow:'nar',ok:'nar',c0:'hlodi',h0:'hlodi'};
+export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob:{dr:'dd'},l2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},r2:{dr:'dd'},skb:{dr:'do',dd:'do'},fj:{tr:'kv'},prf:{do:'ta'},bar:{do:'fa',ta:'fa'},bru:{pp:'w0',ps:'w0'},lak:{ow:'ok'}};
 // ladje hal: x začetek, vrste z, postaja, ki halo odpre, faza
 export const HALE=[...[-43,-31,-19,-7,5,17].map((x,i)=>({x,z:[-16,0,16],by:['g1','g1','g2','x1','za','x2'][i],s:0})),...[43,55].map(x=>({x,z:[-16,0,16],by:'srt',s:1})),...[67,79,91,103,115].map(x=>({x,z:[-32,-16,0,16],by:'x3',s:2})),...[127,139].map(x=>({x,z:[-32,-16,0,16],by:'x4',s:3}))];
 export const PO=[[9,'Večja energetika','druga turbina, elektrika za celo dolino'],[10,'Stiskane palete','iz odrezkov nastanejo palete'],[11,'Lasten gozd','drevesnica in sekači, hlodi brez nakupa'],[12,'Tovarna v novi dolini','vse znova, v večjem merilu']];
 // velika naročila: stavbe, ki rastejo po fazah. Skupina pove, kateri izdelki štejejo in koliko.
-export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420],oprema:['Oprema','nar',{om:1},1450],moduli:['Hišni moduli','gra',{hm:1},8600]};
+export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420],oprema:['Oprema','nar',{om:1},1450],okna:['Okna in vrata','nar',{ok:1},1250],moduli:['Hišni moduli','gra',{hm:1},8600]};
 export const PROJ=[
  {id:'koca',n:'Planinska koča',kdo:'Planinsko društvo',x:2,z:64,t:13,fz:9.4,w:14,r:'x2',s:15,ds:'Koča iz brun s streho iz skodel in teraso za pohodnike.',
   f:[['Tla in terasa',{trami:24}],['Stene iz brun',{trami:32}],['Ostrešje',{trami:20,deske:16}],['Streha iz skodel',{deske:40}],['Okna, balkon in ograja',{deske:24,obloge:8}]]},
@@ -76,7 +79,7 @@ export const PROJ=[
  {id:'vas',n:'Alpska vasica',kdo:'Turistično društvo',x:146,z:78,t:14,fz:15.4,w:26,r:'poh',s:22,ds:'Osem lesenih hiš z apartmaji okoli trga z vodnjakom.',
   f:[['Prvi hiši',{plosce:36,obloge:50}],['Tretja in četrta hiša',{plosce:40,obloge:60}],['Peta in šesta hiša',{plosce:44,deske:100}],['Zadnji hiši',{plosce:48,obloge:80}],['Trg, vodnjak in vrtovi',{oprema:12,obloge:70}]]},
  {id:'hotel',n:'Lesni resort',kdo:'Hotelska družba',x:36,z:116,t:30,fz:21,w:34,r:'his',s:34,ds:'Ogromen hotel iz lesa z bazenom, savno in dvorano s steklenim čelom.',
-  f:[['Spodnji nadstropji',{nosilci:60,plosce:90}],['Zgornja nadstropja',{nosilci:80,plosce:110}],['Ostrešje',{nosilci:80,trami:120}],['Strehe in balkoni',{deske:180,obloge:160}],['Dvorana, bazen in park',{oprema:50,obloge:100}]]},
+  f:[['Spodnji nadstropji',{nosilci:46,plosce:66}],['Zgornja nadstropja',{nosilci:60,plosce:78}],['Ostrešje',{nosilci:80,trami:120}],['Strehe in balkoni',{deske:180,obloge:160}],['Dvorana, bazen in park',{oprema:50,obloge:100,okna:12}]]},
  {id:'velikan',n:'Lesni velikan',kdo:'Alpinewood',x:-19,z:114,t:70,fz:12.8,w:12,r:'ve',s:32,ds:'Najvišja lesena stavba v Alpah. Ko stoji, je dolina dokončana.',
-  f:[['Pritličje in jedro',{nosilci:120,plosce:120}],['Do osmega nadstropja',{moduli:14,nosilci:110}],['Do štirinajstega nadstropja',{moduli:20,nosilci:130}],['Do vrha',{moduli:26,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80}]]}];
+  f:[['Pritličje in jedro',{nosilci:120,plosce:120}],['Do osmega nadstropja',{moduli:14,nosilci:110}],['Do štirinajstega nadstropja',{moduli:20,nosilci:130}],['Do vrha',{moduli:26,nosilci:150}],['Krona in vrtovi',{obloge:260,oprema:80,okna:24}]]}];
 export const DOL=['Smrekova dolina','Macesnova dolina','Snežna dolina'];

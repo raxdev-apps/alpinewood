@@ -76,7 +76,7 @@ export const KIK={dr:'deske',dd:'deske',do:'obl',tr:'tram',kv:'tram',ta:'obl',fa
 export const TRUP={g1:{h0:'p0',t0:'tp'},g2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},rob:{dr:'dd'},l2:{h0:'c0',p0:'c0',t0:'tc',tp:'tc'},r2:{dr:'dd'},skb:{dr:'do',dd:'do'},fj:{tr:'kv'},prf:{do:'ta'},bar:{do:'fa',ta:'fa'},bru:{pp:'w0',ps:'w0'},lak:{ow:'ok'},scn:{sb:'ss'},sls:{ss:'so'},opr:{mp:'or'},opz:{or:'op'},zeb:{od:'pl'},zlg:{pl:'pg'},prs:{vl:'vp'},ssk:{vp:'iz'}};
 // ladje hal: x začetek, vrste z, postaja, ki halo odpre, faza
 export const HALE=[...[-43,-31,-19,-7,5,17].map((x,i)=>({x,z:[-16,0,16],by:['g1','g1','g2','x1','za','x2'][i],s:0})),...[43,55].map(x=>({x,z:[-16,0,16],by:'srt',s:1})),...[67,79,91,103,115].map(x=>({x,z:[-32,-16,0,16],by:'x3',s:2})),...[127,139].map(x=>({x,z:[-32,-16,0,16],by:'x4',s:3}))];
-export const PO=[[13,'Kamnolom','leseni žerjavi, temelji in tlakovane ulice'],[14,'Steklarna','stekla za naša okna'],[15,'Izvir','voda, polnilnica in toplice']];
+export const PO=[[13,'Kamnolom, drugi del','listna žaga, polirna linija in tlakovane ulice'],[14,'Steklarna','stekla za naša okna'],[15,'Izvir','voda, polnilnica in toplice']];
 // velika naročila: stavbe, ki rastejo po fazah. Skupina pove, kateri izdelki štejejo in koliko.
 export const SKU={trami:['Tramovi','tram',{tr:1,kv:2,gl:8},90],deske:['Deske','deske',{dr:1,dd:1,do:1,ta:2,fa:2},75],obloge:['Obloge','obl',{do:1,ta:2,fa:3},130],nosilci:['Nosilci','tram',{gl:1},720],plosce:['Plošče','plosca',{mp:1,pp:1,ps:1,w0:2,w1:3},420],oprema:['Oprema','nar',{om:1},1450],stopnice:['Stopnice','gra',{so:1},2300],opazi:['Opaži','plosca',{op:1},980],izolacija:['Izolacija','obl',{iz:1},1150],okna:['Okna in vrata','nar',{ok:1},1250],moduli:['Hišni moduli','gra',{hm:1},8600]};
 export const PROJ=[

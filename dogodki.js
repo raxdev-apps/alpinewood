@@ -53,7 +53,7 @@ function odpri(){const x=ZB.x,z=ZB.z;ZB=null;snd.hammer();setTimeout(()=>snd.don
 // ---------- vsako sekundo ----------
 function korak(dt){const m=M(),s=S();if(s.bo&&(s.bo[1]-=dt)<=0){s.bo=null;G.pop('Višje cene so mimo','izdelki imajo spet običajno ceno')}
  gas=Math.max(0,gas-dt*.42);if(ZB)ZB.t+=dt;
- const q=Object.keys(m.own).length+'|'+m.pj.i+'.'+m.pj.f+'|'+Object.keys(m.made).length;if(q!==sig){sig=q;nT=0}
+ const q=Object.keys(m.own).length+'|'+m.pj.i+'.'+m.pj.f+'|'+Object.keys(m.made).length+(G.nov?G.nov():'');if(q!==sig){sig=q;nT=0}
  if(!m.uv&&m.cnt>40)m.uv=1;
  if(IG||G.zaseden())return;nT+=dt;eT+=dt;
  if(!D){if(s.off||!m.uv||!vidi().length||ZB)return;const f=1+.5*(s.ig||0);if(!G.obv()&&(nT>75*f&&eT>75*f||eT>200*f)){const k=izberi();if(k)zacni(k)}return}

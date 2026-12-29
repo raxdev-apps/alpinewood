@@ -36,6 +36,7 @@ return{
  beep(t){modes([[t?1175:988,.09,.4]],.1);modes([[t?1568:1319,.14,.4]],.1,fx,.1)},
  tap(){wood(880,.1)},tick(){wood(1200,.06)},no(){glide(196,147,.16,.12,'triangle')},
  lep(n){pluckFx([69,71,74,76,78,81,83,86][(n-1)%8],.17)},
+ brus(){grain(2900,.7,.15,.09)},
  kamen(v){grain(1900,1.4,.09,v?.5:.32);grain(520,.9,v?.34:.14,v?.55:.3);wood(v?120:190,v?.6:.35);if(v)for(let i=1;i<5;i++)grain(700+i*260,1.2,.1,.16,fx,i*.07)},
  coin(){pluckFx(81,.12);pluckFx(86,.12,.07)},buy(){[62,69,74,78].forEach((n,i)=>pluckFx(n,.16,i*.07));metal(300,.1,.05)},
  done(){[69,74,78,81,86].forEach((n,i)=>pluckFx(n,.17,i*.085));pluckFx(74,.12,.5);pluckFx(81,.12,.5)},

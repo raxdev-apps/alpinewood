@@ -194,6 +194,6 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
  unpack:(c,l)=>window.RXShop?RXShop.cloudJoin('alpinewood_rx1',c,l):c,
  isEmpty:s=>{window.RXShop?.cloudSeen('alpinewood_rx1',s);try{const d=JSON.parse(s['alpinewood.tovarna.1']);return !d.cnt&&!d.dol&&Object.keys(d.own).length<2}catch{return true}},
  describe:s=>{try{const d=JSON.parse(s['alpinewood.tovarna.1']);const sl=document.documentElement.lang==='sl';return (d.dol?(sl?'dolina ':'valley ')+(d.dol+1)+', ':'')+Object.keys(d.own).length+(sl?' postaj, ':' stations, ')+Math.round(d.money).toLocaleString(sl?'sl-SI':'en-GB')+(sl?' kovancev':' coins')}catch{return ''}}})</script>
-<script type="module" src="./game.js?v=3.0.2"></script>
+<script type="module" src="./game.js?v=3.0.3"></script>
 </body>
 </html>

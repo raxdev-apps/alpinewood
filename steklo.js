@@ -38,7 +38,7 @@ const own=s=>!!K().own[s],lv=s=>K().lv[s]||1,tier=l=>l<4?0:l<7?1:2,auto=s=>own(s
 const b2=()=>K().b2||(K().b||1)*3.5,b3=()=>K().b3||b2()*3.5,cen=(a,s)=>zok((SST[s].d===3?b3():SST[s].d?b2():K().b||1)*(a==='b'?SST[s].c:a==='h'?SST[s].h:SST[s].u*1.5**(lv(s)-1)));
 const vrM=m=>M().made?.[m]?m:'gl',mK=s=>vrM(SST[s].mat[0]),mati=s=>K().mt[s]||0,matOK=s=>!SST[s].mat||mati(s)>=SST[s].mat[1],pre_=s=>!!K().o&&(!SST[s].r||auto(SST[s].r))&&(s!=='kk'||gdN('hr'))&&(s!=='br'||gdN('rag'));
 const A=(x,z)=>[x+SX,z+SZ],fx=(x,z,n=14,r=2)=>{const[a,b]=A(x,z);G.puffs(a,b,n,r)},prah=(x,z,n,y=1)=>{const[a,b]=A(x,z);for(let i=0;i<n;i++)G.kamc(a+rnd(-.5,.5),b+rnd(-.3,.3),y)};
-const vidno=()=>!!K().o||!!M().ka.kon,tu=()=>{if(!vidno())return false;const[x,z]=G.kje();return x>205&&z>52&&!G.vodTu?.()},blizu=()=>G.cs()>7&&tu();
+const vidno=()=>!!K().o||!!M().ka.kon,tu=()=>{if(!vidno())return false;const[x,z]=G.kje();return x>205&&z>52&&!G.vodTu?.()&&!G.mesTu?.()},blizu=()=>G.cs()>7&&tu();
 let t=0,TV=null,tvT=0,MX={f:0,g:0,s:0,d:0,rot:0},hold=0,wr=[0,0,0,0],wd=[1,1,1,1],tpP=0,TS=null,fuT=0,bt={},pad=[],busy={},fT=0,fb=0,nam=0,drT=0,prz=0,mv=[],vz=0,kaz=0,gp=.5,zc=.5,vod=0,nt=0,lim=.85,cak=0,tok=0,pok_=0,rez_=0,tk=0,dx=0,dt_=0,rp=0,rt=.7,blj=0,nkt=12,fsk=0,ogn=[],okx=0,his_=[];
 const osn=()=>{const k=K();k.b=Math.max(k.b,fb)};
 const pojdi=()=>{const s=rocS()||SR.find(s=>!own(s)&&pre_(s))||'',x=K().o?s?SPX[s][0]+(s==='tp'?1:0):own('tp')?-20:-24:0;G.W()<700?G.look(SX+x,SZ-6,s?11:8):G.look(SX+x+(s?3:6),SZ-2,s?15:12)};

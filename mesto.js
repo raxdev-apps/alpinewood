@@ -1,5 +1,5 @@
 // Mesto pod trgom: zakoličenje, železniška postaja s potniškim vlakom, 24 hiš s sosedi, zdravstveni dom z rešilcem, knjižnica, odločitve in želje meščanov.
-import{makePraznik}from'./praznik.js?v=3.4.1';
+import{makePraznik}from'./praznik.js?v=3.5.0';
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t),rnd=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
 export const TX=124,TZ=236,meM=t=>t[0]>54&&t[0]<194&&t[1]>176&&t[1]<330||t[0]>-50&&t[0]<58&&t[1]>206||t[0]>200&&t[0]<400&&t[1]>196&&t[1]<330,mlM=t=>!(t[0]>54&&t[0]<194);
 export const MNOV=()=>({o:0,b:0,ks:0,h:Array(24).fill(null),pr:0,pb:{},hi:{},lv:{},od:[],n:0,zv:0,ze:0,re:0,kj:0,kon:0,mj:0});

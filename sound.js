@@ -1,12 +1,13 @@
 // Zvok tovarne: vsak stroj ima svoj glas, glasba pa je posneta vnaprej in teče neodvisno od igre.
 export function makeSound(ctx){
 let a=ctx||null,mas,fx,ma,mu,am,rev,nb,V={},on=false;const vol={fx:.9,ma:.55,mu:.6,na:.6};
+let vc=0;const prost=n=>on&&vc+n<=(a.state==='running'?90:12),zac=(o,c,e)=>{vc++;o.onended=()=>{vc--;o.disconnect()};o.start(...c);o.stop(e)};
 const now=()=>a.currentTime,set=(p,v,t=.08)=>p.setTargetAtTime(v,now(),t);
 const G=(v,to)=>{const g=a.createGain();g.gain.value=v;g.connect(to);return g},F=(t,f,q,to)=>{const h=a.createBiquadFilter();h.type=t;h.frequency.value=f;h.Q.value=q;h.connect(to);return h};
 // udarec: vsota lastnih tonov predmeta
-function modes(list,v,to=fx,t=0,pan=0){if(!on)return;const c=now()+t,p=a.createStereoPanner();p.pan.value=pan;p.connect(to);for(const[f,d,g]of list){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f;e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(g*v,c+.003);e.gain.exponentialRampToValueAtTime(.0004,c+d);o.connect(e).connect(p);o.start(c);o.stop(c+d+.02)}}
-function grain(f,q,d,v,to=fx,t=0,ty='bandpass'){if(!on||v<.002)return;const c=now()+t,s=a.createBufferSource(),h=a.createBiquadFilter(),e=a.createGain();s.buffer=nb;h.type=ty;h.frequency.value=f;h.Q.value=q;e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(v,c+.002);e.gain.exponentialRampToValueAtTime(.0004,c+d);s.connect(h).connect(e).connect(to);s.start(c,Math.random()*1.5);s.stop(c+d+.02)}
-function glide(f,g,d,v,ty='sine',to=fx,t=0,lp=0){if(!on)return;const c=now()+t,o=a.createOscillator(),e=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,c);o.frequency.exponentialRampToValueAtTime(g,c+d);e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(v,c+.012);e.gain.exponentialRampToValueAtTime(.0004,c+d);o.connect(e).connect(lp?F('lowpass',lp,.7,to):to);o.start(c);o.stop(c+d+.02)}
+function modes(list,v,to=fx,t=0,pan=0){if(!prost(list.length))return;const c=now()+t,p=a.createStereoPanner();p.pan.value=pan;p.connect(to);for(const[f,d,g]of list){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f;e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(g*v,c+.003);e.gain.exponentialRampToValueAtTime(.0004,c+d);o.connect(e).connect(p);zac(o,[c],c+d+.02)}}
+function grain(f,q,d,v,to=fx,t=0,ty='bandpass'){if(v<.002||!prost(1))return;const c=now()+t,s=a.createBufferSource(),h=a.createBiquadFilter(),e=a.createGain();s.buffer=nb;h.type=ty;h.frequency.value=f;h.Q.value=q;e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(v,c+.002);e.gain.exponentialRampToValueAtTime(.0004,c+d);s.connect(h).connect(e).connect(to);zac(s,[c,Math.random()*1.5],c+d+.02)}
+function glide(f,g,d,v,ty='sine',to=fx,t=0,lp=0){if(!prost(1))return;const c=now()+t,o=a.createOscillator(),e=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,c);o.frequency.exponentialRampToValueAtTime(g,c+d);e.gain.setValueAtTime(0,c);e.gain.linearRampToValueAtTime(v,c+.012);e.gain.exponentialRampToValueAtTime(.0004,c+d);o.connect(e).connect(lp?F('lowpass',lp,.7,to):to);zac(o,[c],c+d+.02)}
 const wood=(f,v,t=0,pan=0,to=fx)=>modes([[f,.16,.5],[f*2.57,.09,.28],[f*4.9,.05,.14]],v,to,t,pan);
 const metal=(f,v,t=0)=>modes([[f,.5,.3],[f*1.51,.42,.2],[f*2.76,.3,.16],[f*4.1,.18,.1]],v,fx,t);
 // ---------- glasovi strojev: [motor Hz, ton rezila, višina filtra, zrna na sekundo, zrno Hz] ----------
@@ -44,5 +45,5 @@ return{
  coin(){pluckFx(81,.12);pluckFx(86,.12,.07)},buy(){[62,69,74,78].forEach((n,i)=>pluckFx(n,.16,i*.07));metal(300,.1,.05)},
  done(){[69,74,78,81,86].forEach((n,i)=>pluckFx(n,.17,i*.085));pluckFx(74,.12,.5);pluckFx(81,.12,.5)},
  air(){grain(3200,.6,.45,.10);grain(1500,.7,.25,.08,fx,.05)},horn(){for(const f of[233,294])glide(f,f*.995,.45,.05,'sawtooth',fx,0,900)},
- hammer(){wood(300+Math.random()*160,.35);metal(900,.06)}};
+ get glasov(){return vc},get stanje(){return a?.state||''},hammer(){wood(300+Math.random()*160,.35);metal(900,.06)}};
 function pluckFx(n,v,t=0){modes([[N(n),.7,.5],[N(n)*2,.35,.2],[N(n)*3.01,.16,.09]],v,fx,t)}}
